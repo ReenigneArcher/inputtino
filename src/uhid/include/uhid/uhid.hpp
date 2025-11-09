@@ -5,7 +5,6 @@
 #include <functional>
 #include <inputtino/result.hpp>
 #include <iostream>
-#include <linux/uhid.h>
 #include <memory>
 #include <poll.h>
 #include <stdbool.h>
@@ -17,6 +16,12 @@
 #include <thread>
 #include <unistd.h>
 #include <vector>
+
+#ifdef __FreeBSD__
+  #include <dev/usb/uhid.h>
+#else
+  #include <linux/uhid.h>
+#endif
 
 namespace uhid {
 struct ThreadState {

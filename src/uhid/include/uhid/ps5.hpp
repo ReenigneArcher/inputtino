@@ -1,8 +1,13 @@
 #pragma once
 
 #include <crc32.hpp>
-#include <linux/uhid.h>
 #include <vector>
+
+#ifdef __FreeBSD__
+  #include <dev/usb/uhid.h>
+#else
+  #include <linux/uhid.h>
+#endif
 
 namespace uhid {
 
